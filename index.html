@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rigues Auto — Marketing Digital para o Setor Automotivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f8f6;
+    --bg2: #f1f1ee;
+    --white: #ffffff;
+    --black: #111110;
+    --dark: #1e1e1c;
+    --mid: #5a5a56;
+    --light: #9a9a96;
+    --border: #e4e4e0;
+    --border2: #d4d4d0;
+    --red: #d13b2f;
+    --red-soft: rgba(209,59,47,0.08);
+    --red-mid: rgba(209,59,47,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(248,248,246,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .logo-dot { color: var(--red); font-size: 1.4rem; line-height: 0; }
+
+  nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+  nav ul a {
+    color: var(--mid);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--black); }
+
+  .nav-cta {
+    background: var(--black) !important;
+    color: var(--white) !important;
+    padding: 9px 22px !important;
+    border-radius: 100px !important;
+    font-size: 0.84rem !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #333 !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    padding: 68px 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 16px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px 6px 6px;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--mid);
+    margin-bottom: 36px;
+  }
+  .hero-badge-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--red-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: var(--black);
+    margin-bottom: 22px;
+  }
+  h1 .muted { color: var(--light); font-weight: 300; }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 420px;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: #2a2a28; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--black);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border2);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--black); background: var(--bg2); }
+
+  .hero-stats {
+    display: flex; gap: 0;
+    margin-top: 56px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .stat { flex: 1; }
+  .stat + .stat { border-left: 1px solid var(--border); padding-left: 28px; }
+  .stat-val {
+    font-size: 2rem; font-weight: 800;
+    letter-spacing: -0.04em; line-height: 1;
+    color: var(--black); margin-bottom: 4px;
+  }
+  .stat-val sup { font-size: 1rem; font-weight: 600; }
+  .stat-label { font-size: 0.78rem; color: var(--light); font-weight: 500; }
+
+  /* Hero right */
+  .hero-right {
+    padding: 100px 16px 80px 40px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex; align-items: flex-start; gap: 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: box-shadow 0.25s, transform 0.25s;
+    animation: fadeUp 0.7s both;
+  }
+  .hero-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .hero-card:nth-child(1) { animation-delay: 0.1s; margin-left: 0; }
+  .hero-card:nth-child(2) { animation-delay: 0.2s; margin-left: 32px; }
+  .hero-card:nth-child(3) { animation-delay: 0.3s; margin-left: 0; }
+  .hero-card:nth-child(4) { animation-delay: 0.4s; margin-left: 48px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+  }
+  .card-icon.red { background: var(--red-soft); }
+
+  .card-text h4 {
+    font-size: 0.92rem; font-weight: 700;
+    letter-spacing: -0.01em; margin-bottom: 3px;
+  }
+  .card-text p { font-size: 0.8rem; color: var(--light); line-height: 1.5; }
+
+  /* ─── LOGOS / NICHO STRIP ─── */
+  .strip-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+  .strip-inner {
+    display: inline-flex; gap: 0;
+    animation: marquee 32s linear infinite;
+    white-space: nowrap;
+  }
+  .strip span {
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--light); padding: 0 36px;
+  }
+  .strip span.sep { color: var(--border2); padding: 0 4px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SEÇÃO GENÉRICA ─── */
+  section { padding: 100px 48px; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .eyebrow {
+    font-size: 0.76rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 16px;
+    display: block;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 20px;
+  }
+  h2 .muted { color: var(--light); font-weight: 300; }
+
+  .section-sub {
+    font-size: 1.05rem; color: var(--mid); line-height: 1.7;
+    max-width: 520px; margin-bottom: 56px;
+  }
+
+  /* ─── PROBLEMA ─── */
+  #problema { background: var(--white); }
+
+  .problema-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px; gap: 40px;
+  }
+  .problema-header-right {
+    font-size: 0.95rem; color: var(--mid); line-height: 1.7;
+    max-width: 380px; flex-shrink: 0;
+  }
+
+  .pain-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+
+  .pain-card {
+    background: var(--bg);
+    border-radius: 0;
+    padding: 36px 28px;
+    display: flex; flex-direction: column; gap: 16px;
+    transition: background 0.2s;
+  }
+  .pain-card:first-child { border-radius: 16px 0 0 16px; }
+  .pain-card:last-child { border-radius: 0 16px 16px 0; }
+  .pain-card:hover { background: #efefec; }
+
+  .pain-emoji { font-size: 1.6rem; }
+  .pain-card h4 { font-size: 0.95rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .pain-card p { font-size: 0.84rem; color: var(--mid); line-height: 1.65; }
+
+  /* ─── SERVIÇOS ─── */
+  #servicos { background: var(--bg); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: box-shadow 0.25s, transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.07); transform: translateY(-3px); }
+
+  .service-card.featured {
+    background: var(--black);
+    grid-column: span 3;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 40px;
+    padding: 44px 44px;
+  }
+
+  .svc-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem; margin-bottom: 4px;
+  }
+  .svc-icon.red { background: var(--red-soft); }
+
+  .service-card h3 {
+    font-size: 1.15rem; font-weight: 700;
+    letter-spacing: -0.02em; color: var(--black);
+  }
+  .service-card p { font-size: 0.88rem; color: var(--mid); line-height: 1.7; }
+
+  .service-card.featured h3 { color: var(--white); font-size: 1.4rem; }
+  .service-card.featured p { color: rgba(255,255,255,0.55); }
+
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .svc-tag {
+    background: var(--bg2);
+    color: var(--mid);
+    font-size: 0.72rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+  .service-card.featured .svc-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); }
+
+  .btn-wpp-small {
+    background: #25D366;
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .btn-wpp-small:hover { background: #1fb855; }
+
+  /* ─── PROCESSO ─── */
+  #processo { background: var(--white); }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 0;
+    background: var(--border);
+    border-radius: 20px; overflow: hidden;
+  }
+
+  .step {
+    background: var(--white);
+    padding: 36px 28px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: background 0.2s;
+  }
+  .step:hover { background: var(--bg); }
+
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 800;
+    color: var(--mid);
+  }
+  .step h4 { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; }
+  .step p { font-size: 0.84rem; color: var(--mid); line-height: 1.65; }
+
+  /* ─── RESULTADOS ─── */
+  #resultados { background: var(--black); }
+  #resultados .eyebrow { color: rgba(255,255,255,0.35); }
+  #resultados h2 { color: var(--white); }
+  #resultados .section-sub { color: rgba(255,255,255,0.45); }
+
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: rgba(255,255,255,0.06);
+    border-radius: 20px; overflow: hidden;
+  }
+
+  .metric-card {
+    background: #161614;
+    padding: 44px 36px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: background 0.2s;
+  }
+  .metric-card:hover { background: #1c1c1a; }
+
+  .metric-val {
+    font-size: 3.8rem; font-weight: 800;
+    letter-spacing: -0.05em; line-height: 1;
+    color: var(--white);
+  }
+  .metric-val .accent { color: var(--red); }
+
+  .metric-card p { font-size: 0.88rem; color: rgba(255,255,255,0.4); line-height: 1.65; }
+  .metric-card span { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); }
+
+  /* ─── NICHO ─── */
+  #nicho { background: var(--bg); }
+
+  .nicho-layout {
+    display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start;
+  }
+
+  .nicho-left p {
+    font-size: 0.95rem; color: var(--mid); line-height: 1.75; margin-bottom: 16px;
+  }
+  .nicho-left p strong { color: var(--black); font-weight: 600; }
+
+  .checklist { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+  .check {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.9rem; color: var(--mid); font-weight: 500;
+  }
+  .check-mark {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--red-soft);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--red); font-size: 0.7rem; font-weight: 800;
+  }
+  .check strong { color: var(--black); }
+
+  .segments-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+
+  .seg-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .seg-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.06); transform: translateY(-2px); }
+  .seg-card:first-child {
+    grid-column: span 2;
+    background: var(--red-soft);
+    border-color: rgba(209,59,47,0.2);
+  }
+
+  .seg-icon { font-size: 1.6rem; }
+  .seg-card h4 { font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; }
+  .seg-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+
+  /* ─── CTA ─── */
+  #contato { background: var(--white); text-align: center; }
+
+  .contato-inner { max-width: 640px; margin: 0 auto; }
+  .contato-inner h2 { margin-bottom: 16px; }
+  .contato-inner .section-sub { margin: 0 auto 44px; text-align: center; }
+
+  .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-wpp {
+    background: #25D366;
+    color: var(--white);
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex; align-items: center; gap: 9px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-wpp:hover { background: #1fb855; transform: translateY(-2px); }
+
+  .btn-email {
+    background: var(--bg2);
+    color: var(--black);
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.2s;
+  }
+  .btn-email:hover { background: var(--border2); }
+
+  .contact-row {
+    display: flex; gap: 32px; justify-content: center;
+    margin-top: 44px; padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .contact-row a, .contact-row span {
+    font-size: 0.86rem; color: var(--light); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-row a:hover { color: var(--black); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p { font-size: 0.78rem; color: var(--light); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 0.78rem; color: var(--light); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--black); }
+
+  /* ─── REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    nav ul { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 68px 20px 0; }
+    .hero-left { padding: 40px 0 0; }
+    .hero-right { padding: 24px 0 40px; gap: 10px; }
+    .hero-card:nth-child(2), .hero-card:nth-child(4) { margin-left: 0; }
+    section { padding: 72px 20px; }
+    .pain-grid { grid-template-columns: 1fr 1fr; }
+    .pain-card:first-child { border-radius: 16px 0 0 0; }
+    .pain-card:nth-child(2) { border-radius: 0 16px 0 0; }
+    .pain-card:nth-child(3) { border-radius: 0 0 0 16px; }
+    .pain-card:last-child { border-radius: 0 0 16px 0; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card.featured { grid-column: span 1; grid-template-columns: 1fr; gap: 20px; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .nicho-layout { grid-template-columns: 1fr; gap: 40px; }
+    .problema-header { flex-direction: column; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">rigues<span class="logo-dot">.</span></a>
+  <ul>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Como funciona</a></li>
+    <li><a href="#nicho">Segmentos</a></li>
+    <li><a href="#contato" class="nav-cta">Falar com especialista</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-top:68px">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="hero-badge-dot">🚗</span>
+      Especialistas em marketing automotivo
+    </div>
+    <h1>Sua loja vende<br><span class="muted">mais com quem</span><br>entende o mercado.</h1>
+    <p class="hero-sub">Tráfego pago, social media e automação de WhatsApp feitos especificamente para concessionárias e lojas de veículos em MG.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5531973029366?text=Olá!%20Vi%20o%20site%20da%20Rigues%20e%20quero%20saber%20mais." class="btn-primary" target="_blank">Quero mais leads →</a>
+      <a href="#servicos" class="btn-outline">Ver serviços</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-val">3<sup>×</sup></div>
+        <div class="stat-label">mais leads qualificados</div>
+      </div>
+      <div class="stat" style="padding-left:28px">
+        <div class="stat-val">−40<sup>%</sup></div>
+        <div class="stat-label">custo por lead</div>
+      </div>
+      <div class="stat" style="padding-left:28px">
+        <div class="stat-val">72<sup>h</sup></div>
+        <div class="stat-label">para 1ª campanha no ar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="card-icon red">🎯</div>
+      <div class="card-text">
+        <h4>Tráfego pago especializado</h4>
+        <p>Campanhas Meta Ads & Google Ads com segmentação automotiva.</p>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-icon">🤖</div>
+      <div class="card-text">
+        <h4>Automação de WhatsApp com IA</h4>
+        <p>Resposta imediata 24h. Qualificação automática de leads.</p>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-icon">📱</div>
+      <div class="card-text">
+        <h4>Social Media automotiva</h4>
+        <p>Conteúdo que apresenta estoque e gera visitas ao showroom.</p>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-icon red">📊</div>
+      <div class="card-text">
+        <h4>Relatórios e rastreamento</h4>
+        <p>Você sabe exatamente qual campanha trouxe qual venda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip-section">
+  <div class="strip-inner">
+    <span>Concessionárias</span><span class="sep">·</span>
+    <span>Multimarcas</span><span class="sep">·</span>
+    <span>Semi-novos</span><span class="sep">·</span>
+    <span>Motos</span><span class="sep">·</span>
+    <span>Caminhões</span><span class="sep">·</span>
+    <span>Meta Ads</span><span class="sep">·</span>
+    <span>Google Ads</span><span class="sep">·</span>
+    <span>WhatsApp IA</span><span class="sep">·</span>
+    <span>Social Media</span><span class="sep">·</span>
+    <span>Belo Horizonte / MG</span><span class="sep">·</span>
+    <span>Concessionárias</span><span class="sep">·</span>
+    <span>Multimarcas</span><span class="sep">·</span>
+    <span>Semi-novos</span><span class="sep">·</span>
+    <span>Motos</span><span class="sep">·</span>
+    <span>Caminhões</span><span class="sep">·</span>
+    <span>Meta Ads</span><span class="sep">·</span>
+    <span>Google Ads</span><span class="sep">·</span>
+    <span>WhatsApp IA</span><span class="sep">·</span>
+    <span>Social Media</span><span class="sep">·</span>
+    <span>Belo Horizonte / MG</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="section-inner">
+    <div class="problema-header reveal">
+      <div>
+        <span class="eyebrow">O problema que você enfrenta</span>
+        <h2>Agência genérica<br><span class="muted">não funciona</span><br>para o automotivo.</h2>
+      </div>
+      <p class="problema-header-right">O comprador de veículo pesquisa online por semanas antes de visitar uma loja. Quem domina os anúncios nesse período domina o processo de decisão.</p>
+    </div>
+
+    <div class="pain-grid reveal">
+      <div class="pain-card">
+        <div class="pain-emoji">📉</div>
+        <h4>Leads frios sem perfil</h4>
+        <p>Formulários chegam de quem não tem intenção de compra — desperdiçando o tempo do seu vendedor e o orçamento de anúncios.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-emoji">👁️</div>
+        <h4>Agência que não entende o ciclo</h4>
+        <p>Posts bonitos que não geram visitas ao showroom. A maioria das agências não conhece o funil de venda automotiva.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-emoji">⏱️</div>
+        <h4>Resposta lenta = venda perdida</h4>
+        <p>No automotivo, quem responde primeiro fecha. Sem automação, seu lead já comprou no concorrente quando você liga.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-emoji">💸</div>
+        <h4>Verba queimada sem retorno claro</h4>
+        <p>Investimento sem rastreamento. Você não sabe qual campanha trouxe qual venda — e isso impede escalar o que funciona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Nossas soluções</span>
+    <h2 class="reveal">O que entregamos</h2>
+    <p class="section-sub reveal">Cada serviço é pensado para o ciclo de compra automotivo — não para qualquer negócio.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="svc-icon red">🎯</div>
+        <h3>Tráfego Pago</h3>
+        <p>Campanhas no Meta Ads e Google Ads segmentadas por intenção de compra, localização e perfil do comprador automotivo.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Meta Ads</span>
+          <span class="svc-tag">Google Ads</span>
+          <span class="svc-tag">Retargeting</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">📱</div>
+        <h3>Social Media</h3>
+        <p>Conteúdo estratégico para Instagram e Facebook que apresenta estoque, gera autoridade e atrai o perfil certo.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Feed</span>
+          <span class="svc-tag">Reels</span>
+          <span class="svc-tag">Stories</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">🤖</div>
+        <h3>Automação com IA</h3>
+        <p>Atendimento automático no WhatsApp que qualifica leads, responde sobre estoque e agenda visitas 24h por dia.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">WhatsApp Bot</span>
+          <span class="svc-tag">Qualificação</span>
+          <span class="svc-tag">CRM</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon red">🌐</div>
+        <h3>Sites & Landing Pages</h3>
+        <p>Páginas de alta conversão para ofertas específicas: promoções de estoque, captação para test-drive, financiamento.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Landing page</span>
+          <span class="svc-tag">Pixel</span>
+          <span class="svc-tag">SEO Local</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">📊</div>
+        <h3>Relatórios & Analytics</h3>
+        <p>Dashboard claro e reunião mensal para você saber exatamente o que está funcionando e escalar os resultados.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Dashboard</span>
+          <span class="svc-tag">Reunião mensal</span>
+          <span class="svc-tag">Relatórios</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="background:var(--bg);border-style:dashed;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;">
+        <div style="font-size:1.8rem">✦</div>
+        <h3 style="font-size:1rem;color:var(--mid)">Precisa de algo específico?</h3>
+        <p style="font-size:0.84rem">Montamos pacotes personalizados para o seu tipo de operação.</p>
+        <a href="https://wa.me/5531973029366" target="_blank" style="font-size:0.84rem;font-weight:700;color:var(--black);text-decoration:none;">Falar com especialista →</a>
+      </div>
+
+      <div class="service-card featured reveal">
+        <div>
+          <div class="svc-icon" style="background:rgba(255,255,255,0.1);margin-bottom:8px">🏆</div>
+          <h3>Pacote Completo Automotivo</h3>
+          <p>Tudo integrado: anúncios, conteúdo, automação e rastreamento. Você foca em vender — a gente cuida do digital.</p>
+          <div class="svc-tags" style="margin-top:16px">
+            <span class="svc-tag">Gestão completa</span>
+            <span class="svc-tag">Suporte prioritário</span>
+            <span class="svc-tag">Estratégia mensal</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5531973029366?text=Quero%20o%20Pacote%20Completo%20Automotivo!" class="btn-wpp-small" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.855L0 24l6.335-1.51C8.04 23.453 9.983 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.887 0-3.651-.507-5.172-1.391l-.372-.22-3.76.897.944-3.668-.242-.383C2.533 15.617 2 13.874 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Solicitar proposta
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Metodologia</span>
+    <h2 class="reveal">Como funciona</h2>
+    <p class="section-sub reveal">Da primeira conversa à primeira campanha no ar em 72 horas.</p>
+
+    <div class="steps-grid reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Diagnóstico</h4>
+        <p>Entendemos seu estoque, público-alvo, diferenciais e metas de venda antes de criar qualquer campanha.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Estratégia</h4>
+        <p>Montamos o funil completo — atração, nutrição e conversão — alinhado ao ciclo de compra automotivo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Execução</h4>
+        <p>Campanhas no ar em até 72h. Criativos, copies e segmentações otimizados para o seu nicho.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Otimização</h4>
+        <p>Relatórios claros e reunião mensal para escalar o que funciona e cortar o que não converte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="resultados">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Resultados</span>
+    <h2 style="color:var(--white)" class="reveal">Números que falam.</h2>
+    <p class="section-sub reveal">Referências baseadas em campanhas otimizadas para o setor automotivo.</p>
+
+    <div class="metrics-grid reveal">
+      <div class="metric-card">
+        <div class="metric-val">3<span class="accent">×</span></div>
+        <p>Aumento médio no volume de leads qualificados nos primeiros 60 dias de campanha otimizada.</p>
+        <span>Volume de leads</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">−40<span class="accent">%</span></div>
+        <p>Redução no custo por lead ao migrar de campanhas genéricas para segmentação automotiva.</p>
+        <span>Custo por lead</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">72<span class="accent">h</span></div>
+        <p>Da assinatura do contrato à primeira campanha ativa. Sem burocracia, sem espera de meses.</p>
+        <span>Tempo de ativação</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NICHO -->
+<section id="nicho">
+  <div class="section-inner">
+    <div class="nicho-layout">
+      <div class="nicho-left">
+        <span class="eyebrow reveal">Para quem é</span>
+        <h2 class="reveal">Feito para<br><span class="muted">quem vende</span><br>veículos.</h2>
+        <p class="reveal">Não atendemos todo tipo de negócio. <strong>Somos especializados no setor automotivo</strong> — cada decisão estratégica que tomamos é baseada no comportamento real do comprador de veículos.</p>
+        <p class="reveal">Se você vende carros, motos, caminhões ou qualquer tipo de veículo, a Rigues é para você.</p>
+        <div class="checklist reveal">
+          <div class="check"><span class="check-mark">✓</span><span><strong>Concessionárias</strong> autorizadas de qualquer marca</span></div>
+          <div class="check"><span class="check-mark">✓</span><span><strong>Multimarcas e semi-novos</strong> de pequeno e médio porte</span></div>
+          <div class="check"><span class="check-mark">✓</span><span><strong>Lojas de motos</strong> e equipamentos</span></div>
+          <div class="check"><span class="check-mark">✓</span><span><strong>Caminhões</strong> e veículos pesados para frotas</span></div>
+          <div class="check"><span class="check-mark">✓</span><span><strong>Financiadoras</strong> independentes do setor</span></div>
+        </div>
+      </div>
+
+      <div class="segments-grid reveal">
+        <div class="seg-card">
+          <div class="seg-icon">🚗</div>
+          <h4>Concessionárias & Multimarcas</h4>
+          <p>Estratégia completa de geração de leads, agendamento de test-drive e conteúdo de estoque em movimento constante.</p>
+        </div>
+        <div class="seg-card">
+          <div class="seg-icon">🏍️</div>
+          <h4>Motos</h4>
+          <p>Público jovem, funil rápido e criativo de impacto. Campanhas pensadas para o comprador de duas rodas.</p>
+        </div>
+        <div class="seg-card">
+          <div class="seg-icon">🚛</div>
+          <h4>Pesados & Frotas</h4>
+          <p>Ciclo de venda longo? Nutrimos leads B2B e geramos autoridade para fechar negócios maiores.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contato">
+  <div class="contato-inner">
+    <span class="eyebrow reveal" style="display:block;text-align:center">Próximo passo</span>
+    <h2 class="reveal">Pronto para<br><span class="muted">vender mais?</span></h2>
+    <p class="section-sub reveal">Fale com a gente hoje. Em 30 minutos entendemos o seu negócio e mostramos um plano de ação concreto — sem enrolação.</p>
+    <div class="cta-group reveal">
+      <a href="https://wa.me/5531973029366?text=Olá!%20Quero%20uma%20consultoria%20da%20Rigues." class="btn-wpp" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.855L0 24l6.335-1.51C8.04 23.453 9.983 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.887 0-3.651-.507-5.172-1.391l-.372-.22-3.76.897.944-3.668-.242-.383C2.533 15.617 2 13.874 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="mailto:riguesmkt@gmail.com" class="btn-email">Enviar e-mail</a>
+    </div>
+    <div class="contact-row reveal">
+      <a href="tel:+5531973029366">+55 31 97302-9366</a>
+      <a href="mailto:riguesmkt@gmail.com">riguesmkt@gmail.com</a>
+      <span>Belo Horizonte, MG</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">rigues<span class="logo-dot">.</span></a>
+  <p>© 2026 Rigues — Marketing digital para o setor automotivo</p>
+  <div class="footer-links">
+    <a href="#">Termos</a>
+    <a href="#">Privacidade</a>
+    <a href="https://instagram.com/riguesmkt" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
